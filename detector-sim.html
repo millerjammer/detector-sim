@@ -3,7 +3,7 @@
 
 <!-- 0.1 Accounts for side-voi-bottom, result color match track colors --->
 <!-- 0.2 When rectange height or width is zero, intersection test returns false --->
-<!-- 0.2 Controls formatting --->
+<!-- 0.2 Controls formatting, runs on change, removes hits that hit the voi first or last --->
 
 <head>
     <meta charset="UTF-8">
@@ -88,7 +88,13 @@
                                 </div>
                                 <label for="muonCount" class="form-label">Muons</label>
                                 <input type="number" id="muonCount" class="form-control form-control-sm text-end"
-                                    value="5000">
+                                    value="5000" step="100"><br>
+                                <label for="angleDistSelect" class="form-label small">Angle Distribution:</label>
+                                <select id="angleDistSelect" class="form-select form-select-sm">
+                                    <option value="gaussian" selected>Gaussian</option>
+                                    <option value="cosSquared">Cos Squared</option>
+                                    <option value="cos">Cos</option>
+                                </select>
                             </div>
 
                             <!-- VOI -->
@@ -101,12 +107,12 @@
                                     <div class="col-6">
                                         <label for="voiWidth" class="form-label small">Width</label>
                                         <input type="number" id="voiWidth" class="form-control form-control-sm text-end"
-                                            value="100">
+                                            value="100" step="5">
                                     </div>
                                     <div class="col-6">
                                         <label for="voiHeight" class="form-label small">Height</label>
                                         <input type="number" id="voiHeight"
-                                            class="form-control form-control-sm text-end" value="100">
+                                            class="form-control form-control-sm text-end" value="100" step="5">
                                     </div>
                                 </div>
                             </div>
@@ -121,12 +127,12 @@
                                     <div class="col-6">
                                         <label for="topWidth" class="form-label small">Width</label>
                                         <input type="number" id="topWidth" class="form-control form-control-sm text-end"
-                                            value="100">
+                                            value="100" step="5">
                                     </div>
                                     <div class="col-6">
                                         <label for="topOffset" class="form-label small">Offset</label>
                                         <input type="number" id="topOffset"
-                                            class="form-control form-control-sm text-end" value="20">
+                                            class="form-control form-control-sm text-end" value="20" step="5">
                                     </div>
                                 </div>
                             </div>
@@ -141,12 +147,12 @@
                                     <div class="col-6">
                                         <label for="bottomWidth" class="form-label small">Width</label>
                                         <input type="number" id="bottomWidth"
-                                            class="form-control form-control-sm text-end" value="100">
+                                            class="form-control form-control-sm text-end" value="100" step="5">
                                     </div>
                                     <div class="col-6">
                                         <label for="bottomOffset" class="form-label small">Offset</label>
                                         <input type="number" id="bottomOffset"
-                                            class="form-control form-control-sm text-end" value="20">
+                                            class="form-control form-control-sm text-end" value="20" step="5">
                                     </div>
                                 </div>
                             </div>
@@ -162,12 +168,12 @@
                                     <div class="col-6">
                                         <label for="sideHeight" class="form-label small">Height</label>
                                         <input type="number" id="sideHeight"
-                                            class="form-control form-control-sm text-end" value="100">
+                                            class="form-control form-control-sm text-end" value="100" step="5">
                                     </div>
                                     <div class="col-6">
                                         <label for="sideOffset" class="form-label small">Offset</label>
                                         <input type="number" id="sideOffset"
-                                            class="form-control form-control-sm text-end" value="20">
+                                            class="form-control form-control-sm text-end" value="20" step="5">
                                     </div>
                                 </div>
                             </div>
@@ -197,6 +203,24 @@
     </div>
 
     <script>
+        const inputs = [
+            'muonCount',
+            'voiWidth',
+            'voiHeight',
+            'topWidth',
+            'topOffset',
+            'bottomWidth',
+            'bottomOffset',
+            'sideHeight',
+            'sideOffset',
+            'angleDistSelect'
+        ];
+
+        inputs.forEach(id => {
+            const input = document.getElementById(id);
+            input.addEventListener('input', runSimulation);
+        });
+
         function runSimulation() {
             const canvas = document.getElementById('muonCanvas');
             const ctx = canvas.getContext('2d');
@@ -262,27 +286,47 @@
             drawRect(detectors.voi, '#90EE90');
 
             function lineIntersectsRect(x0, y0, dx, dy, rect) {
-                if (rect.w === 0 || rect.h === 0) return false;
+                if (rect.w === 0 || rect.h === 0) return null;
 
                 const x1 = x0 + dx * 1000;
                 const y1 = y0 + dy * 1000;
 
                 const lines = [
-                    [{ x: rect.x, y: rect.y }, { x: rect.x + rect.w, y: rect.y }],
-                    [{ x: rect.x, y: rect.y + rect.h }, { x: rect.x + rect.w, y: rect.y + rect.h }],
-                    [{ x: rect.x, y: rect.y }, { x: rect.x, y: rect.y + rect.h }],
-                    [{ x: rect.x + rect.w, y: rect.y }, { x: rect.x + rect.w, y: rect.y + rect.h }]
+                    [{ x: rect.x, y: rect.y }, { x: rect.x + rect.w, y: rect.y }], // top edge
+                    [{ x: rect.x, y: rect.y + rect.h }, { x: rect.x + rect.w, y: rect.y + rect.h }], // bottom edge
+                    [{ x: rect.x, y: rect.y }, { x: rect.x, y: rect.y + rect.h }], // left edge
+                    [{ x: rect.x + rect.w, y: rect.y }, { x: rect.x + rect.w, y: rect.y + rect.h }]  // right edge
                 ];
 
                 function intersects(a, b, c, d) {
                     const det = (b.x - a.x) * (d.y - c.y) - (b.y - a.y) * (d.x - c.x);
-                    if (det === 0) return false;
+                    if (det === 0) return null;
                     const lambda = ((d.y - c.y) * (d.x - a.x) + (c.x - d.x) * (d.y - a.y)) / det;
                     const gamma = ((a.y - b.y) * (d.x - a.x) + (b.x - a.x) * (d.y - a.y)) / det;
-                    return (0 < lambda && lambda < 1) && (0 < gamma && gamma < 1);
+                    if ((0 < lambda && lambda < 1) && (0 < gamma && gamma < 1)) {
+                        const ix = a.x + lambda * (b.x - a.x);
+                        const iy = a.y + lambda * (b.y - a.y);
+                        return { x: ix, y: iy };
+                    }
+                    return null;
                 }
 
-                return lines.some(([a, b]) => intersects(a, b, { x: x0, y: y0 }, { x: x1, y: y1 }));
+                let intersections = [];
+                for (const [a, b] of lines) {
+                    const pt = intersects(a, b, { x: x0, y: y0 }, { x: x1, y: y1 });
+                    if (pt) intersections.push(pt);
+                }
+
+                if (intersections.length === 0) return null;
+
+                // Pick the intersection with the smallest distance from the start point
+                intersections.sort((p1, p2) => {
+                    const d1 = (p1.x - x0) ** 2 + (p1.y - y0) ** 2;
+                    const d2 = (p2.x - x0) ** 2 + (p2.y - y0) ** 2;
+                    return d1 - d2;
+                });
+
+                return intersections[0]; // return closest intersection point
             }
 
             const gridCols = 20;
@@ -292,9 +336,17 @@
             const heatGrid = Array.from({ length: gridRows }, () => Array(gridCols).fill(0));
 
             let t_v_b = 0, t_v_s = 0, s_v_s = 0, b_v_s = 0;
-
+            const angleDist = document.getElementById('angleDistSelect').value;
             for (let i = 0; i < numMuons; i++) {
-                const angle = randGaussian(0, 25) * Math.PI / 180;
+
+                let angle;
+                if (angleDist === 'gaussian') {
+                    angle = randGaussian(0, 25) * Math.PI / 180;  // Gaussian in radians
+                } else if (angleDist === 'cosSquared') {
+                    angle = randCosSquaredAngle();  // Already in radians
+                } else if (angleDist === 'cos'){
+                    angle = randCosAngle();
+                }
                 const dx = Math.sin(angle);
                 const dy = Math.cos(angle);
 
@@ -307,35 +359,41 @@
                 const hit_left = lineIntersectsRect(x0, y0, dx, dy, detectors.left);
                 const hit_right = lineIntersectsRect(x0, y0, dx, dy, detectors.right);
 
-                const hits = [];
+                let hits = [];
+                if (hit_top) hits.push({ name: "top", y: hit_top.y });
+                if (hit_voi) hits.push({ name: "voi", y: hit_voi.y });
+                if (hit_bottom) hits.push({ name: "bottom", y: hit_bottom.y });
+                if (hit_left) hits.push({ name: "left", y: hit_left.y });
+                if (hit_right) hits.push({ name: "right", y: hit_right.y });
 
-                if (hit_top) hits.push("top");
-                if (hit_voi) hits.push("voi");
-                if (hit_bottom) hits.push("bottom");
-                if (hit_left) hits.push("left");
-                if (hit_right) hits.push("right");
+                // Sort hits by Y coordinate (top to bottom)
+                hits.sort((a, b) => a.y - b.y);
 
+                // Remove VOI if it is the first or last hit
+                if (hits.length >= 2) {
+                    if (hits[0].name === "voi" || hits[hits.length - 1].name === "voi") {
+                        hits = hits.filter(h => h.name !== "voi");
+                    }
+                }
+
+                const hitNames = hits.map(h => h.name);
                 let color = 'rgba(120,120,120,0.2)';
                 let qualifiesForHeatMap = false;
 
-                // Select if you want simple or complex trajectory acceptance
-                //if (hits.length === 3 && hits.includes("voi")) {
-                if (hits.includes("voi")) {
-                    if (hits.includes("top") && hits.includes("voi") && hits.includes("bottom")) {
+                if (hitNames.includes("voi")) {
+                    if (hitNames.includes("top") && hitNames.includes("bottom")) {
                         t_v_b++;
                         color = '#00FFFF';
                         qualifiesForHeatMap = true;
-                    } else if (hits.includes("top") && hits.includes("voi") && (hits.includes("left") || hits.includes("right"))) {
+                    } else if (hitNames.includes("top") && (hitNames.includes("left") || hitNames.includes("right"))) {
                         t_v_s++;
                         color = '#FFA500';
                         qualifiesForHeatMap = true;
-                    }
-                    else if (hits.includes("voi") && hits.includes("left") && hits.includes("right")) {
+                    } else if (hitNames.includes("left") && hitNames.includes("right")) {
                         s_v_s++;
                         color = '#FFFFFF';
                         qualifiesForHeatMap = true;
-                    }
-                    else if (hits.includes("bottom") && hits.includes("voi") && (hits.includes("left") || hits.includes("right"))) {
+                    } else if (hitNames.includes("bottom") && (hitNames.includes("left") || hitNames.includes("right"))) {
                         b_v_s++;
                         color = '#FF00FF';
                         qualifiesForHeatMap = true;
@@ -392,6 +450,24 @@
             while (u === 0) u = Math.random();
             while (v === 0) v = Math.random();
             return mean + stdDev * Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+        }
+
+        function randCosSquaredAngle() {
+            // Generate uniform random number u between 0 and 1
+            const u = Math.random();
+
+            // For cos^2 distribution, n = 2, so exponent = 1/(n+1) = 1/3
+            // theta is in [0, pi/2]
+            const theta = Math.acos(Math.pow(u, 1 / 3));
+
+            // Randomly assign sign to get range [-pi/2, +pi/2]
+            return Math.random() < 0.5 ? -theta : theta;
+        }
+
+        function randCosAngle() {
+            const u = Math.random();       // uniform 0 to 1
+            const theta = Math.asin(2 * u - 1);  // angle in radians, -pi/2 to pi/2
+            return theta;
         }
 
         function setPreset(option) {
