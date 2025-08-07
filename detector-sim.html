@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<!-- 0.1 Accounts for side-voi-bottom, result color match track colors --->
+<!-- 0.2 When rectange height or width is zero, intersection test returns false --->
+<!-- 0.2 Controls formatting --->
+
 <head>
     <meta charset="UTF-8">
-    <title>Muon Detector Simulator</title>
+    <title>Muon Detector Simulator v0.2</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bootstrap JS with Popper -->
@@ -27,7 +31,7 @@
 </head>
 
 <body class="bg-dark text-light p-4">
-    <h2 class="text-light mb-4">Muon Detector Simulator</h2>
+    <h2 class="text-light mb-4">Muon Detector Simulator v0.2</h2>
     <p class="text-secondary">
         Here's a simple simulator for the different Discovery configurations.
         To get started select a Configuration from the drop-down. The simulation
@@ -76,51 +80,109 @@
                 <div class="card text-light h-100" data-bs-theme="dark">
                     <div class="card-header fw-bold">Controls</div>
                     <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Muons</label>
-                                <input type="number" id="muonCount" class="form-control form-control-sm" value="5000">
+                        <form class="row g-3">
+                            <!-- Muons -->
+                            <div class="col-md-4 position-relative">
+                                <div class="border-start"
+                                    style="height: 100%; position: absolute; left: 0; top: 0; border-left: 2px solid #ccc;">
+                                </div>
+                                <label for="muonCount" class="form-label">Muons</label>
+                                <input type="number" id="muonCount" class="form-control form-control-sm text-end"
+                                    value="5000">
                             </div>
 
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">VOI</label><br>
-                                Width <input type="number" id="voiWidth"
-                                    class="form-control form-control-sm d-inline-block w-auto me-2" value="100">
-                                Height <input type="number" id="voiHeight"
-                                    class="form-control form-control-sm d-inline-block w-auto" value="100">
+                            <!-- VOI -->
+                            <div class="col-md-4 position-relative">
+                                <div class="border-start"
+                                    style="height: 100%; position: absolute; left: 0; top: 0; border-left: 2px solid #ccc;">
+                                </div>
+                                <label class="form-label">VOI</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label for="voiWidth" class="form-label small">Width</label>
+                                        <input type="number" id="voiWidth" class="form-control form-control-sm text-end"
+                                            value="100">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="voiHeight" class="form-label small">Height</label>
+                                        <input type="number" id="voiHeight"
+                                            class="form-control form-control-sm text-end" value="100">
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Top Detector</label><br>
-                                Width <input type="number" id="topWidth"
-                                    class="form-control form-control-sm d-inline-block w-auto me-2" value="100">
-                                Offset <input type="number" id="topOffset"
-                                    class="form-control form-control-sm d-inline-block w-auto" value="20">
+                            <!-- Top Detector -->
+                            <div class="col-md-4 position-relative">
+                                <div class="border-start"
+                                    style="height: 100%; position: absolute; left: 0; top: 0; border-left: 2px solid #ccc;">
+                                </div>
+                                <label class="form-label">Top Detector</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label for="topWidth" class="form-label small">Width</label>
+                                        <input type="number" id="topWidth" class="form-control form-control-sm text-end"
+                                            value="100">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="topOffset" class="form-label small">Offset</label>
+                                        <input type="number" id="topOffset"
+                                            class="form-control form-control-sm text-end" value="20">
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Bottom Detector</label><br>
-                                Width <input type="number" id="bottomWidth"
-                                    class="form-control form-control-sm d-inline-block w-auto me-2" value="100">
-                                Offset <input type="number" id="bottomOffset"
-                                    class="form-control form-control-sm d-inline-block w-auto" value="20">
+                            <!-- Bottom Detector -->
+                            <div class="col-md-4 position-relative">
+                                <div class="border-start"
+                                    style="height: 100%; position: absolute; left: 0; top: 0; border-left: 2px solid #ccc;">
+                                </div>
+                                <label class="form-label">Bottom Detector</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label for="bottomWidth" class="form-label small">Width</label>
+                                        <input type="number" id="bottomWidth"
+                                            class="form-control form-control-sm text-end" value="100">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="bottomOffset" class="form-label small">Offset</label>
+                                        <input type="number" id="bottomOffset"
+                                            class="form-control form-control-sm text-end" value="20">
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">Side Detectors</label><br>
-                                Height <input type="number" id="sideHeight"
-                                    class="form-control form-control-sm d-inline-block w-auto me-2" value="100">
-                                Offset <input type="number" id="sideOffset"
-                                    class="form-control form-control-sm d-inline-block w-auto" value="20">
+                            <!-- Side Detectors -->
+                            <div class="col-md-4 position-relative">
+                                <div class="border-start"
+                                    style="height: 100%; position: absolute; left: 0; top: 0; border-left: 2px solid #ccc;">
+                                </div>
+
+                                <label class="form-label">Side Detectors</label>
+                                <div class="row ps-3">
+                                    <div class="col-6">
+                                        <label for="sideHeight" class="form-label small">Height</label>
+                                        <input type="number" id="sideHeight"
+                                            class="form-control form-control-sm text-end" value="100">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="sideOffset" class="form-label small">Offset</label>
+                                        <input type="number" id="sideOffset"
+                                            class="form-control form-control-sm text-end" value="20">
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="col-md-4 mb-3 d-flex align-items-end">
-                                <button class="btn btn-primary w-100" onclick="runSimulation()">Run Simulation</button>
+                            <!-- Run Button -->
+                            <div class="col-md-4 d-flex align-items-end">
+                                <button class="btn btn-primary w-100" type="button" onclick="runSimulation()">Run
+                                    Simulation</button>
                             </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
+
+
 
             <!-- Results Card -->
             <div class="col-md-4 mb-3">
@@ -200,6 +262,8 @@
             drawRect(detectors.voi, '#90EE90');
 
             function lineIntersectsRect(x0, y0, dx, dy, rect) {
+                if (rect.w === 0 || rect.h === 0) return false;
+
                 const x1 = x0 + dx * 1000;
                 const y1 = y0 + dy * 1000;
 
@@ -227,7 +291,7 @@
             const cellH = detectors.voi.h / gridRows;
             const heatGrid = Array.from({ length: gridRows }, () => Array(gridCols).fill(0));
 
-            let t_v_b = 0, t_v_s = 0, s_v_s = 0;
+            let t_v_b = 0, t_v_s = 0, s_v_s = 0, b_v_s = 0;
 
             for (let i = 0; i < numMuons; i++) {
                 const angle = randGaussian(0, 25) * Math.PI / 180;
@@ -270,7 +334,11 @@
                         s_v_s++;
                         color = '#FFFFFF';
                         qualifiesForHeatMap = true;
-                        console.log("Order: " + hits[0] + " " + hits[1] + " " + hits[2]);
+                    }
+                    else if (hits.includes("bottom") && hits.includes("voi") && (hits.includes("left") || hits.includes("right"))) {
+                        b_v_s++;
+                        color = '#FF00FF';
+                        qualifiesForHeatMap = true;
                     }
                 }
 
@@ -316,7 +384,7 @@
                 }
             }
 
-            updateResults(numMuons, t_v_b, t_v_s, s_v_s);
+            updateResults(numMuons, t_v_b, t_v_s, s_v_s, b_v_s);
         }
 
         function randGaussian(mean, stdDev) {
@@ -385,8 +453,8 @@
             runSimulation(); // Optionally rerun the sim immediately
         }
 
-        function updateResults(numMuons, t_v_b, t_v_s, s_v_s) {
-            const validTracks = t_v_b + t_v_s + s_v_s;
+        function updateResults(numMuons, t_v_b, t_v_s, s_v_s, b_v_s) {
+            const validTracks = t_v_b + t_v_s + s_v_s + b_v_s;
             const resultsHtml = `
     <div class="d-flex justify-content-between">
       <div><strong>Total Muons:</strong></div>
@@ -402,15 +470,21 @@
       </div>
     </div>
     <div class="d-flex justify-content-between">
-      <div class="text-success"><strong>Top → VOI → Side</strong></div>
+      <div style="color: #FFA500"><strong>Top → VOI → Side</strong></div>
       <div class="text-end">
         <div>${t_v_s}  /  ${(t_v_s / numMuons * 100).toFixed(1)}%</div>
       </div>
     </div>
     <div class="d-flex justify-content-between">
-      <div class="text-danger"><strong>Side → VOI → Side</strong></div>
+      <div style="color: #FFFFFF"><strong>Side → VOI → Side</strong></div>
       <div class="text-end">
         <div>${s_v_s}  /  ${(s_v_s / numMuons * 100).toFixed(1)}%</div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between">
+      <div style="color: #FF00FF;"><strong>Side → VOI → Bottom</strong></div>
+      <div class="text-end">
+        <div>${b_v_s}  /  ${(b_v_s / numMuons * 100).toFixed(1)}%</div>
       </div>
     </div>
     <hr class="my-2">
