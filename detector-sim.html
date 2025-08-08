@@ -38,7 +38,7 @@
         To get started select a Configuration from the drop-down. The simulation
         will run and estimate the number of Valid Tracks that can be expected of
         the configuration for a reasonable slice of sky. To experiment further,
-        use the controls below to change the configuration and hit 'Run Simulation'.
+        use the controls below to change the configuration.
         Have Fun!
     </p>
 
@@ -52,22 +52,27 @@
                     <div class="card-header fw-bold border-bottom text-white">
                         <div class="dropdown ms-3">
                             <button class="btn btn-secondary dropdown-toggle" type="button" id="configDropdown"
-                                data-bs-toggle="dropdown" aria-expanded="false" style="width: 450px;  text-align: left;">
+                                data-bs-toggle="dropdown" aria-expanded="false"
+                                style="width: 450px;  text-align: left;">
                                 Select Preset Configuration
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="configDropdown">
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(1, this)">Discovery Standard
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(1, this)">Discovery UAE
                                         Configuration</a></li>
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(2, this)">Discovery Standard w/Sides
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(2, this)">Discovery Standard
+                                        w/Sides
                                         Configuration</a>
                                 </li>
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(3, this)">Discovery No Bridge No
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(3, this)">Discovery No Bridge
+                                        No
                                         Bottom
                                         Configuration</a></li>
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(4, this)">Discovery No Bridge Tiny
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(4, this)">Discovery No Bridge
+                                        Tiny
                                         Bottom
                                         Configuration</a></li>
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(5, this)">Discovery No Bridge Buried
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(5, this)">Discovery No Bridge
+                                        Buried
                                         Sides
                                         Configuration</a></li>
                                 <li><a class="dropdown-item" href="#" onclick="setPreset(6, this)">CJ's 4-Sided uMT
@@ -85,7 +90,8 @@
             <!-- Controls Card -->
             <div class="col-md-8 mb-3">
                 <div class="card text-light h-100" data-bs-theme="dark">
-                    <div class="card-header fw-bold">Controls</div>
+                    <div class="card-header fw-bold">Controls<small class="fw-normal fst-italic ms-2">units: meters
+                            [m]</small></div>
                     <div class="card-body">
                         <form class="row g-3">
                             <!-- Muons -->
@@ -93,7 +99,7 @@
                                 <div class="border-start"
                                     style="height: 100%; position: absolute; left: 0; top: 0; border-left: 2px solid #ccc;">
                                 </div>
-                                <label for="muonCount" class="form-label">Muons</label>
+                                <label for="muonCount" class="form-label small">Muons</label>
                                 <input type="number" id="muonCount" class="form-control form-control-sm text-end"
                                     value="5000" step="100"><br>
                                 <label for="angleDistSelect" class="form-label small">Angle Distribution:</label>
@@ -114,12 +120,12 @@
                                     <div class="col-6">
                                         <label for="voiWidth" class="form-label small">Width</label>
                                         <input type="number" id="voiWidth" class="form-control form-control-sm text-end"
-                                            value="100" step="5">
+                                            value="5.0" step=".5">
                                     </div>
                                     <div class="col-6">
                                         <label for="voiHeight" class="form-label small">Height</label>
                                         <input type="number" id="voiHeight"
-                                            class="form-control form-control-sm text-end" value="100" step="5">
+                                            class="form-control form-control-sm text-end" value="5.0" step=".1">
                                     </div>
                                 </div>
                             </div>
@@ -134,12 +140,12 @@
                                     <div class="col-6">
                                         <label for="topWidth" class="form-label small">Width</label>
                                         <input type="number" id="topWidth" class="form-control form-control-sm text-end"
-                                            value="100" step="5">
+                                            value="5" step=".1">
                                     </div>
                                     <div class="col-6">
                                         <label for="topOffset" class="form-label small">Offset</label>
                                         <input type="number" id="topOffset"
-                                            class="form-control form-control-sm text-end" value="20" step="5">
+                                            class="form-control form-control-sm text-end" value="1" step=".1">
                                     </div>
                                 </div>
                             </div>
@@ -154,12 +160,12 @@
                                     <div class="col-6">
                                         <label for="bottomWidth" class="form-label small">Width</label>
                                         <input type="number" id="bottomWidth"
-                                            class="form-control form-control-sm text-end" value="100" step="5">
+                                            class="form-control form-control-sm text-end" value="5" step=".1">
                                     </div>
                                     <div class="col-6">
                                         <label for="bottomOffset" class="form-label small">Offset</label>
                                         <input type="number" id="bottomOffset"
-                                            class="form-control form-control-sm text-end" value="20" step="5">
+                                            class="form-control form-control-sm text-end" value="1" step=".1">
                                     </div>
                                 </div>
                             </div>
@@ -175,17 +181,17 @@
                                     <div class="col-4">
                                         <label for="sideHeight" class="form-label small">Height</label>
                                         <input type="number" id="sideHeight"
-                                            class="form-control form-control-sm text-end" value="100" step="5">
+                                            class="form-control form-control-sm text-end" value="5" step=".1">
                                     </div>
                                     <div class="col-4">
                                         <label for="sideHOffset" class="form-label small">H Offset</label>
                                         <input type="number" id="sideHOffset"
-                                            class="form-control form-control-sm text-end" value="20" step="5">
+                                            class="form-control form-control-sm text-end" value="1" step=".1">
                                     </div>
                                     <div class="col-4">
                                         <label for="sideVOffset" class="form-label small">V Offset</label>
                                         <input type="number" id="sideVOffset"
-                                            class="form-control form-control-sm text-end" value="0" step="5">
+                                            class="form-control form-control-sm text-end" value="0" step=".1">
                                     </div>
                                 </div>
                             </div>
@@ -251,14 +257,14 @@
             const sideHOffset = parseFloat(document.getElementById('sideHOffset').value);
             const sideVOffset = parseFloat(document.getElementById('sideVOffset').value);
 
-            const scale = 1.1;
+            const scale = 25.0;
             const cx = canvas.width / 2;
             const cy = (canvas.height / 2) + (canvas.height / 6);
 
             const detectors = {
                 top: {
                     x: cx - (topW * scale) / 2,
-                    y: cy - (voiH * scale) / 2 - topOffset * scale,
+                    y: cy - (voiH * scale) / 2 - topOffset * scale - 4,
                     w: topW * scale,
                     h: 4
                 },
@@ -269,13 +275,13 @@
                     h: 4
                 },
                 left: {
-                    x: cx - (voiW * scale) / 2 - sideHOffset * scale,
+                    x: cx - (voiW * scale) / 2 - sideHOffset * scale - 4,
                     y: cy - (sideH * scale) / 2 - sideVOffset * scale,
                     w: 4,
                     h: sideH * scale
                 },
                 right: {
-                    x: cx + (voiW * scale) / 2 + sideHOffset * scale - 4,
+                    x: cx + (voiW * scale) / 2 + sideHOffset * scale - 0,
                     y: cy - (sideH * scale) / 2 - sideVOffset * scale,
                     w: 4,
                     h: sideH * scale
@@ -343,8 +349,8 @@
                 return intersections[0]; // return closest intersection point
             }
 
-            const gridCols = 20;
-            const gridRows = 20;
+            const gridCols = 10;
+            const gridRows = 10;
             const cellW = detectors.voi.w / gridCols;
             const cellH = detectors.voi.h / gridRows;
             const heatGrid = Array.from({ length: gridRows }, () => Array(gridCols).fill(0));
@@ -487,71 +493,74 @@
         function setPreset(option, element) {
             const presets = {
                 1: { // Standard Config
-                    voiWidth: 100,
-                    voiHeight: 100,
-                    topWidth: 220,
-                    topOffset: 30,
-                    bottomWidth: 220,
-                    bottomOffset: 30,
-                    sideHeight: 0,
-                    sideHOffset: 20,
-                    sideVOffset: 0
+                    voiWidth: 2.6,
+                    voiHeight: 4.1,
+                    topWidth: 7.3,
+                    topOffset: 0.4,
+                    bottomWidth: 7.3,
+                    bottomOffset: 0.9,
+                    sideHeight: 0.0,
+                    sideHOffset: 1.0,
+                    sideVOffset: 0.0
                 },
                 2: { // Standard plus sides
-                    voiWidth: 100,
-                    voiHeight: 100,
-                    topWidth: 220,
-                    topOffset: 30,
-                    bottomWidth: 220,
-                    bottomOffset: 30,
-                    sideHeight: 100,
-                    sideHOffset: 10,
-                    sideVOffset: 0
+                    voiWidth: 2.6,
+                    voiHeight: 4.1,
+                    topWidth: 7.3,
+                    topOffset: 0.4,
+                    bottomWidth: 7.3,
+                    bottomOffset: 0.9,
+                    sideHeight: 4.0,
+                    sideHOffset: 1.0,
+                    sideVOffset: 0.0
                 },
                 3: { // No Bridge
-                    voiWidth: 100,
-                    voiHeight: 100,
-                    topWidth: 115,
-                    topOffset: 150,
-                    bottomWidth: 0,
-                    bottomOffset: 0,
-                    sideHeight: 275,
-                    sideHOffset: 15,
-                    sideVOffset: 65
+                    voiWidth: 2.6,
+                    voiHeight: 4.1,
+                    topWidth: 3.5,
+                    topOffset: 6.9,
+                    bottomWidth: 0.0,
+                    bottomOffset: 0.0,
+                    sideHeight: 11.0,
+                    sideHOffset: 0.8,
+                    sideVOffset: 3.4
                 },
                 4: { // No Bridge w/ undercarriage
-                    voiWidth: 100,
-                    voiHeight: 100,
-                    topWidth: 115,
-                    topOffset: 60,
-                    bottomWidth: 15,
-                    bottomOffset: 15,
-                    sideHeight: 175,
-                    sideHOffset: 15,
-                    sideVOffset: 20
+                    voiWidth: 2.6,
+                    voiHeight: 4.1,
+                    topWidth: 3.5,
+                    topOffset: 3.0,
+                    bottomWidth: 0.8,
+                    bottomOffset: 0.8,
+                    sideHeight: 8.0,
+                    sideHOffset: 0.8,
+                    sideVOffset: 1.0
                 },
                 5: { // No Bridge Buried Sides
-                    voiWidth: 100,
-                    voiHeight: 100,
-                    topWidth: 125,
-                    topOffset: 100,
-                    bottomWidth: 0,
-                    bottomOffset: 0,
-                    sideHeight: 295,
-                    sideHOffset: 20,
-                    sideVOffset: 0
+                    voiWidth: 2.6,
+                    voiHeight: 4.1,
+                    topWidth: 4.0,
+                    topOffset: 4.2,
+                    bottomWidth: 0.0,
+                    bottomOffset: 0.0,
+                    sideHeight: 13.0,
+                    sideHOffset: 1.0,
+                    sideVOffset: 0.0
                 },
                 6: { // uMT
-                    voiWidth: 100,
-                    voiHeight: 46,
-                    topWidth: 100,
-                    topOffset: 5,
-                    bottomWidth: 100,
-                    bottomOffset: 0,
-                    sideHeight: 46,
-                    sideHOffset: 5,
-                    sideVOffset: 0
+                    voiWidth: 3.8,
+                    voiHeight: 1.8,
+                    topWidth: 3.65,
+                    topOffset: 0.0,
+                    bottomWidth: 3.65,
+                    bottomOffset: 0.0,
+                    sideHeight: 1.8,
+                    sideHOffset: 0.0,
+                    sideVOffset: 0.0
                 }
+
+
+
             };
 
             const p = presets[option];
@@ -569,13 +578,13 @@
 
             const button = document.getElementById('configDropdown');
             button.textContent = element.textContent;
-            runSimulation(); 
-            
+            runSimulation();
+
             // Prevent the default link behavior
             return false;
         }
 
-    
+
 
         function updateResults(numMuons, t_v_b, t_v_s, s_v_s, b_v_s) {
             const validTracks = t_v_b + t_v_s + s_v_s + b_v_s;
