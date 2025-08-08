@@ -4,7 +4,7 @@
 <!-- 0.1 Accounts for side-voi-bottom, result color match track colors --->
 <!-- 0.2 When rectange height or width is zero, intersection test returns false --->
 <!-- 0.2 Controls formatting, runs on change, removes hits that hit the voi first or last --->
-<!-- 0.3 Default is cos2 distribution, Added CJ's uMT config --->
+<!-- 0.3 Default is cos2 distribution, Added CJ's uMT config, Added v Offset for the sides, update presets, dropdown text --->
 
 <head>
     <meta charset="UTF-8">
@@ -52,26 +52,31 @@
                     <div class="card-header fw-bold border-bottom text-white">
                         <div class="dropdown ms-3">
                             <button class="btn btn-secondary dropdown-toggle" type="button" id="configDropdown"
-                                data-bs-toggle="dropdown" aria-expanded="false">
+                                data-bs-toggle="dropdown" aria-expanded="false" style="width: 450px;  text-align: left;">
                                 Select Preset Configuration
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="configDropdown">
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(1)">Discovery Standard
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(1, this)">Discovery Standard
                                         Configuration</a></li>
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(2)">Discovery Standard w/Sides
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(2, this)">Discovery Standard w/Sides
                                         Configuration</a>
                                 </li>
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(3)">Discovery No Bridge
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(3, this)">Discovery No Bridge No
+                                        Bottom
                                         Configuration</a></li>
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(4)">Discovery No Bridge Buried
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(4, this)">Discovery No Bridge Tiny
+                                        Bottom
+                                        Configuration</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(5, this)">Discovery No Bridge Buried
                                         Sides
                                         Configuration</a></li>
-                                <li><a class="dropdown-item" href="#" onclick="setPreset(5)">CJ's 4-Sided uMT Configuration</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="setPreset(6, this)">CJ's 4-Sided uMT
+                                        Configuration</a></li>
                             </ul>
                         </div>
                     </div>
                     <div class="card-body d-flex justify-content-center">
-                        <canvas id="muonCanvas" width="1200" height="500"></canvas>
+                        <canvas id="muonCanvas" width="1800" height="500"></canvas>
                     </div>
                 </div>
             </div>
@@ -166,23 +171,28 @@
                                 </div>
 
                                 <label class="form-label">Side Detectors</label>
-                                <div class="row ps-3">
-                                    <div class="col-6">
+                                <div class="row">
+                                    <div class="col-4">
                                         <label for="sideHeight" class="form-label small">Height</label>
                                         <input type="number" id="sideHeight"
                                             class="form-control form-control-sm text-end" value="100" step="5">
                                     </div>
-                                    <div class="col-6">
-                                        <label for="sideOffset" class="form-label small">Offset</label>
-                                        <input type="number" id="sideOffset"
+                                    <div class="col-4">
+                                        <label for="sideHOffset" class="form-label small">H Offset</label>
+                                        <input type="number" id="sideHOffset"
                                             class="form-control form-control-sm text-end" value="20" step="5">
+                                    </div>
+                                    <div class="col-4">
+                                        <label for="sideVOffset" class="form-label small">V Offset</label>
+                                        <input type="number" id="sideVOffset"
+                                            class="form-control form-control-sm text-end" value="0" step="5">
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Run Button -->
                             <div class="col-md-4 d-flex align-items-end">
-                                <button class="btn btn-primary w-100" type="button" onclick="runSimulation()">Run
+                                <button class="btn btn-primary ms-5 w-100" type="button" onclick="runSimulation()">Run
                                     Simulation</button>
                             </div>
                         </form>
@@ -214,7 +224,8 @@
             'bottomWidth',
             'bottomOffset',
             'sideHeight',
-            'sideOffset',
+            'sideHOffset',
+            'sideVOffset',
             'angleDistSelect'
         ];
 
@@ -237,7 +248,8 @@
             const bottomW = parseFloat(document.getElementById('bottomWidth').value);
             const bottomOffset = parseFloat(document.getElementById('bottomOffset').value);
             const sideH = parseFloat(document.getElementById('sideHeight').value);
-            const sideOffset = parseFloat(document.getElementById('sideOffset').value);
+            const sideHOffset = parseFloat(document.getElementById('sideHOffset').value);
+            const sideVOffset = parseFloat(document.getElementById('sideVOffset').value);
 
             const scale = 1.1;
             const cx = canvas.width / 2;
@@ -257,14 +269,14 @@
                     h: 4
                 },
                 left: {
-                    x: cx - (voiW * scale) / 2 - sideOffset * scale,
-                    y: cy - (sideH * scale) / 2,
+                    x: cx - (voiW * scale) / 2 - sideHOffset * scale,
+                    y: cy - (sideH * scale) / 2 - sideVOffset * scale,
                     w: 4,
                     h: sideH * scale
                 },
                 right: {
-                    x: cx + (voiW * scale) / 2 + sideOffset * scale - 4,
-                    y: cy - (sideH * scale) / 2,
+                    x: cx + (voiW * scale) / 2 + sideHOffset * scale - 4,
+                    y: cy - (sideH * scale) / 2 - sideVOffset * scale,
                     w: 4,
                     h: sideH * scale
                 },
@@ -472,7 +484,7 @@
             return theta;
         }
 
-        function setPreset(option) {
+        function setPreset(option, element) {
             const presets = {
                 1: { // Standard Config
                     voiWidth: 100,
@@ -482,7 +494,8 @@
                     bottomWidth: 220,
                     bottomOffset: 30,
                     sideHeight: 0,
-                    sideOffset: 20
+                    sideHOffset: 20,
+                    sideVOffset: 0
                 },
                 2: { // Standard plus sides
                     voiWidth: 100,
@@ -492,37 +505,52 @@
                     bottomWidth: 220,
                     bottomOffset: 30,
                     sideHeight: 100,
-                    sideOffset: 10
+                    sideHOffset: 10,
+                    sideVOffset: 0
                 },
                 3: { // No Bridge
                     voiWidth: 100,
                     voiHeight: 100,
-                    topWidth: 220,
-                    topOffset: 30,
-                    bottomWidth: 10,
-                    bottomOffset: 5,
-                    sideHeight: 100,
-                    sideOffset: 10
+                    topWidth: 115,
+                    topOffset: 150,
+                    bottomWidth: 0,
+                    bottomOffset: 0,
+                    sideHeight: 275,
+                    sideHOffset: 15,
+                    sideVOffset: 65
                 },
-                4: { // No Bridge Buried Sides
+                4: { // No Bridge w/ undercarriage
                     voiWidth: 100,
                     voiHeight: 100,
-                    topWidth: 300,
+                    topWidth: 115,
+                    topOffset: 60,
+                    bottomWidth: 15,
+                    bottomOffset: 15,
+                    sideHeight: 175,
+                    sideHOffset: 15,
+                    sideVOffset: 20
+                },
+                5: { // No Bridge Buried Sides
+                    voiWidth: 100,
+                    voiHeight: 100,
+                    topWidth: 125,
                     topOffset: 100,
-                    bottomWidth: 10,
-                    bottomOffset: 5,
-                    sideHeight: 300,
-                    sideOffset: 5
+                    bottomWidth: 0,
+                    bottomOffset: 0,
+                    sideHeight: 295,
+                    sideHOffset: 20,
+                    sideVOffset: 0
                 },
-                 5: { // uMT
+                6: { // uMT
                     voiWidth: 100,
-                    voiHeight: 100,
+                    voiHeight: 46,
                     topWidth: 100,
                     topOffset: 5,
                     bottomWidth: 100,
                     bottomOffset: 0,
-                    sideHeight: 100,
-                    sideOffset: 5
+                    sideHeight: 46,
+                    sideHOffset: 5,
+                    sideVOffset: 0
                 }
             };
 
@@ -536,10 +564,18 @@
             document.getElementById('bottomWidth').value = p.bottomWidth;
             document.getElementById('bottomOffset').value = p.bottomOffset;
             document.getElementById('sideHeight').value = p.sideHeight;
-            document.getElementById('sideOffset').value = p.sideOffset;
+            document.getElementById('sideHOffset').value = p.sideHOffset;
+            document.getElementById('sideVOffset').value = p.sideVOffset;
 
-            runSimulation(); // Optionally rerun the sim immediately
+            const button = document.getElementById('configDropdown');
+            button.textContent = element.textContent;
+            runSimulation(); 
+            
+            // Prevent the default link behavior
+            return false;
         }
+
+    
 
         function updateResults(numMuons, t_v_b, t_v_s, s_v_s, b_v_s) {
             const validTracks = t_v_b + t_v_s + s_v_s + b_v_s;
